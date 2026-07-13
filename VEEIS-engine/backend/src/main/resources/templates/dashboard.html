@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>VEEIS Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="content">
+
+        <h1>Dashboard</h1>
+
+        <p>Vehicle Entry Exit Intelligent System</p>
+
+        <!-- Statistics -->
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Vehicles Inside</h3>
+                <span id="vehiclesInside">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Today's Entries</h3>
+                <span id="todayEntries">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Today's Exits</h3>
+                <span id="todayExits">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Active Cameras</h3>
+                <span id="activeCameras">0</span>
+            </div>
+
+        </section>
+
+        <section class="latest-card">
+
+            <h2>Latest Detection</h2>
+
+            <table class="latest-table">
+
+                <tbody>
+
+                <tr>
+                    <th>Vehicle</th>
+                    <td id="latestVehicle">--</td>
+                </tr>
+
+                <tr>
+                    <th>Camera</th>
+                    <td id="latestCamera">--</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td id="latestStatus">--</td>
+                </tr>
+
+                <tr>
+                    <th>Detected At</th>
+                    <td id="latestTime">--</td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="search-section">
+
+            <input
+
+                    id="searchVehicle"
+
+                    type="text"
+
+                    placeholder="Search Vehicle Number"
+
+                    autocomplete="off"
+
+                    onkeyup="searchVehicle()">
+
+        </section>
+
+        <section class="history-section">
+
+            <table class="history-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>Vehicle</th>
+
+                    <th>Entry Camera</th>
+
+                    <th>Entry Time</th>
+
+                    <th>Exit Camera</th>
+
+                    <th>Exit Time</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="movementTable">
+
+                <tr>
+
+                    <td colspan="6">
+
+                        Loading...
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+
+</html>
