@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Vehicle Reports</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="content">
+
+        <h1>Vehicle Movement Report</h1>
+
+        <br>
+
+        <label>From Date</label>
+        <input type="date" id="fromDate">
+
+        <label>To Date</label>
+        <input type="date" id="toDate">
+
+        <br><br>
+
+        <button onclick="loadCustomReport()">
+            Generate Report
+        </button>
+
+        <button onclick="loadCurrentMonthReport()">
+            Generate This Month Report
+        </button>
+
+        <br><br>
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>S.No</th>
+                <th>Vehicle Number</th>
+                <th>Entry Time</th>
+                <th>Exit Time</th>
+                <th>Status</th>
+            </tr>
+
+            </thead>
+
+            <tbody id="reportTable">
+
+            <tr>
+                <td colspan="5">No Report Generated</td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <button onclick="previousPage()">
+            ◀ Previous
+        </button>
+
+        <span id="pageInfo">
+            Page 1
+        </span>
+
+        <button onclick="nextPage()">
+            Next ▶
+        </button>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/report.js}"></script>
+
+</body>
+
+</html>

@@ -5,12 +5,14 @@ import com.sjgi.veeis.dto.response.VehicleDetectionResponse;
 import com.sjgi.veeis.entity.*;
 import com.sjgi.veeis.exception.CameraInactiveException;
 import com.sjgi.veeis.exception.CameraNotFoundException;
-import com.sjgi.veeis.exception.VehicleAlreadyInsideException;
-import com.sjgi.veeis.exception.VehicleNotInsideException;
+
 import com.sjgi.veeis.repository.CameraRepository;
 import com.sjgi.veeis.repository.VehicleMovementRepository;
 import org.springframework.stereotype.Service;
+import com.sjgi.veeis.constants.SystemConstants;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -27,42 +29,72 @@ public class VehicleMovementService {
         this.vehicleMovementRepository = vehicleMovementRepository;
     }
 
-    public VehicleDetectionResponse processDetection(VehicleDetectionRequest request) {
+   public VehicleDetectionResponse processDetection(VehicleDetectionRequest request) {
 
-        Camera camera = validateCamera(request);
+    Camera camera = validateCamera(request);
+    Optional<VehicleMovement> lastMovement =
+            vehicleMovementRepository.findTopByVehicleNumberOrderByEntryTimeDesc(
+                    request.getVehicleNumber()
+            );
 
-        Optional<VehicleMovement> activeMovement =
-                vehicleMovementRepository.findByVehicleNumberAndMovementStatus(
-                        request.getVehicleNumber(),
-                        MovementStatus.INSIDE
-                );
+    if (lastMovement.isPresent()) {
 
-        // ENTRY CAMERA
-        if (camera.getCameraType() == CameraType.ENTRY) {
+        VehicleMovement movement = lastMovement.get();
 
-            if (activeMovement.isPresent()) {
-                throw new VehicleAlreadyInsideException(
-                        "Vehicle is already inside."
-                );
-            }
+        LocalDateTime lastMovementTime =
+                movement.getExitTime() != null
+                        ? movement.getExitTime()
+                        : movement.getEntryTime();
 
-            VehicleMovement movement = createEntryMovement(camera, request);
+        Duration duration =
+                Duration.between(lastMovementTime, LocalDateTime.now());
 
-            vehicleMovementRepository.save(movement);
+        if (duration.getSeconds() < SystemConstants.MOVEMENT_COOLDOWN_SECONDS) {
 
-            return createSuccessResponse(
-                    "Vehicle entered successfully.",
+            return createErrorResponse(
+                    "Vehicle movement ignored. Cooldown period is active.",
                     request.getVehicleNumber(),
-                    camera.getCameraType().name(),
-                    MovementStatus.INSIDE.name(),
-                    request.getCapturedAt().toString()
+                    LocalDateTime.now().toString()
             );
         }
+    }
+    Optional<VehicleMovement> activeMovement =
+       vehicleMovementRepository.findTopByVehicleNumberAndMovementStatusOrderByEntryTimeDesc(
+        request.getVehicleNumber(),
+        MovementStatus.INSIDE
+);
+    // Vehicle is outside -> ENTRY
+    if (activeMovement.isEmpty()) {
 
-        // EXIT CAMERA
-        return processExit(camera, request);
+        VehicleMovement movement = createEntryMovement(camera, request);
+
+        vehicleMovementRepository.save(movement);
+
+        return createSuccessResponse(
+                "Vehicle entered successfully.",
+                request.getVehicleNumber(),
+                "ENTRY",
+                MovementStatus.INSIDE.name(),
+                movement.getEntryTime().toString()
+        );
     }
 
+    // Vehicle is inside -> EXIT
+    VehicleMovement movement = activeMovement.get();
+    movement.setExitCamera(camera);
+    movement.setExitTime(LocalDateTime.now());
+    movement.setMovementStatus(MovementStatus.OUTSIDE);
+
+    vehicleMovementRepository.save(movement);
+
+    return createSuccessResponse(
+            "Vehicle exited successfully.",
+            request.getVehicleNumber(),
+            "EXIT",
+            MovementStatus.OUTSIDE.name(),
+            movement.getExitTime().toString()
+    );
+}
     private Camera validateCamera(VehicleDetectionRequest request) {
 
         Optional<Camera> camera =
@@ -79,7 +111,7 @@ public class VehicleMovementService {
         return camera.get();
     }
 
-    private VehicleMovement createEntryMovement(
+   private VehicleMovement createEntryMovement(
             Camera camera,
             VehicleDetectionRequest request) {
 
@@ -87,49 +119,16 @@ public class VehicleMovementService {
 
         movement.setVehicleNumber(request.getVehicleNumber());
         movement.setEntryCamera(camera);
-        movement.setEntryTime(request.getCapturedAt());
+        movement.setEntryTime(LocalDateTime.now());
         movement.setMovementStatus(MovementStatus.INSIDE);
 
         return movement;
     }
 
-    private VehicleDetectionResponse processExit(
-            Camera camera,
-            VehicleDetectionRequest request) {
-
-        Optional<VehicleMovement> activeMovement =
-                vehicleMovementRepository.findByVehicleNumberAndMovementStatus(
-                        request.getVehicleNumber(),
-                        MovementStatus.INSIDE
-                );
-
-        if (activeMovement.isEmpty()) {
-            throw new VehicleNotInsideException(
-                    "Vehicle is not inside the campus."
-            );
-        }
-
-        VehicleMovement movement = activeMovement.get();
-
-        movement.setExitCamera(camera);
-        movement.setExitTime(request.getCapturedAt());
-        movement.setMovementStatus(MovementStatus.OUTSIDE);
-
-        vehicleMovementRepository.save(movement);
-
-        return createSuccessResponse(
-                "Vehicle exited successfully.",
-                request.getVehicleNumber(),
-                camera.getCameraType().name(),
-                MovementStatus.OUTSIDE.name(),
-                request.getCapturedAt().toString()
-        );
-    }
-
     private VehicleDetectionResponse createSuccessResponse(
             String message,
             String vehicleNumber,
-            String cameraType,
+            String eventType,
             String movementStatus,
             String detectedAt) {
 
@@ -138,7 +137,7 @@ public class VehicleMovementService {
         response.setSuccess(true);
         response.setMessage(message);
         response.setVehicleNumber(vehicleNumber);
-        response.setCameraType(cameraType);
+        response.setEventType(eventType);
         response.setMovementStatus(movementStatus);
         response.setDetectedAt(detectedAt);
 

@@ -7,16 +7,16 @@ import lombok.Setter;
 @Setter
 public class MovementHistoryResponse {
 
+    private Long serialNumber;
+
     private String vehicleNumber;
 
-    private String entryCamera;
-
     private String entryTime;
-
-    private String exitCamera;
 
     private String exitTime;
 
     private String movementStatus;
+
+    private Long monthlyVisits;
 
 }

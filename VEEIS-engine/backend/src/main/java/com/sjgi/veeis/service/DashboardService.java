@@ -3,6 +3,7 @@ package com.sjgi.veeis.service;
 import com.sjgi.veeis.dto.response.DashboardStatisticsResponse;
 import com.sjgi.veeis.dto.response.LatestMovementResponse;
 import com.sjgi.veeis.dto.response.MovementHistoryResponse;
+import com.sjgi.veeis.dto.response.SearchVehicleResponse;
 import com.sjgi.veeis.entity.CameraStatus;
 import com.sjgi.veeis.entity.MovementStatus;
 import com.sjgi.veeis.entity.VehicleMovement;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Optional;
-
+import com.sjgi.veeis.dto.response.SearchVehicleResponse;
 @Service
 public class DashboardService {
 
@@ -117,7 +118,7 @@ public class DashboardService {
 
         return response;
     }
-    public List<MovementHistoryResponse> getRecentMovements() {
+   public List<MovementHistoryResponse> getRecentMovements() {
 
     List<VehicleMovement> movements =
             vehicleMovementRepository.findTop20ByOrderByEntryTimeDesc();
@@ -125,41 +126,51 @@ public class DashboardService {
     List<MovementHistoryResponse> response =
             new ArrayList<>();
 
+    LocalDate today = LocalDate.now();
+
+    LocalDateTime from =
+            today.withDayOfMonth(1).atStartOfDay();
+
+    LocalDateTime to =
+            today.plusDays(1).atStartOfDay();
+
+    long serial = 1;
+
     for (VehicleMovement movement : movements) {
 
         MovementHistoryResponse dto =
                 new MovementHistoryResponse();
 
+        dto.setSerialNumber(serial++);
+
         dto.setVehicleNumber(
                 movement.getVehicleNumber()
-        );
-
-        dto.setEntryCamera(
-                movement.getEntryCamera().getCameraCode()
         );
 
         dto.setEntryTime(
                 movement.getEntryTime().toString()
         );
 
-        if (movement.getExitCamera() != null) {
-
-            dto.setExitCamera(
-                    movement.getExitCamera().getCameraCode()
-            );
-
-        }
-
-        if (movement.getExitTime() != null) {
-
-            dto.setExitTime(
-                    movement.getExitTime().toString()
-            );
-
-        }
+        dto.setExitTime(
+                movement.getExitTime() == null ?
+                        "-" :
+                        movement.getExitTime().toString()
+        );
 
         dto.setMovementStatus(
                 movement.getMovementStatus().name()
+        );
+
+        dto.setMonthlyVisits(
+
+                vehicleMovementRepository
+                        .countByVehicleNumberAndEntryTimeBetween(
+
+                                movement.getVehicleNumber(),
+                                from,
+                                to
+                        )
+
         );
 
         response.add(dto);
@@ -167,7 +178,7 @@ public class DashboardService {
 
     return response;
 }
-public List<MovementHistoryResponse> searchVehicle(String vehicleNumber) {
+public SearchVehicleResponse searchVehicle(String vehicleNumber) {
 
     List<VehicleMovement> movements =
             vehicleMovementRepository
@@ -176,40 +187,106 @@ public List<MovementHistoryResponse> searchVehicle(String vehicleNumber) {
     List<MovementHistoryResponse> response =
             new ArrayList<>();
 
+    LocalDate today = LocalDate.now();
+
+    LocalDateTime from =
+            today.withDayOfMonth(1).atStartOfDay();
+
+    LocalDateTime to =
+            today.plusDays(1).atStartOfDay();
+
+    long serial = 1;
+
     for (VehicleMovement movement : movements) {
 
         MovementHistoryResponse dto =
                 new MovementHistoryResponse();
 
-        dto.setVehicleNumber(movement.getVehicleNumber());
+        dto.setSerialNumber(serial++);
 
-        dto.setEntryCamera(
-                movement.getEntryCamera().getCameraCode()
+        dto.setVehicleNumber(
+                movement.getVehicleNumber()
         );
 
         dto.setEntryTime(
                 movement.getEntryTime().toString()
         );
 
-        if (movement.getExitCamera() != null) {
-            dto.setExitCamera(
-                    movement.getExitCamera().getCameraCode()
-            );
-        }
-
-        if (movement.getExitTime() != null) {
-            dto.setExitTime(
-                    movement.getExitTime().toString()
-            );
-        }
+        dto.setExitTime(
+                movement.getExitTime() == null
+                        ? "-"
+                        : movement.getExitTime().toString()
+        );
 
         dto.setMovementStatus(
                 movement.getMovementStatus().name()
         );
 
+        dto.setMonthlyVisits(
+
+                vehicleMovementRepository
+                        .countByVehicleNumberAndEntryTimeBetween(
+
+                                movement.getVehicleNumber(),
+                                from,
+                                to
+                        )
+
+        );
+
         response.add(dto);
     }
 
-    return response;
+    SearchVehicleResponse result =
+            new SearchVehicleResponse();
+    result.setVehicleNumber(vehicleNumber);
+
+result.setMovements(response);
+
+result.setTotalRecords(
+        vehicleMovementRepository.countByVehicleNumber(vehicleNumber)
+);
+
+result.setMonthlyVisits(
+        vehicleMovementRepository.countByVehicleNumberAndEntryTimeBetween(
+                vehicleNumber,
+                from,
+                to
+        )
+);
+
+if (!movements.isEmpty()) {
+
+    VehicleMovement latest = movements.get(0);
+
+    result.setCurrentStatus(
+            latest.getMovementStatus().name()
+    );
+
+    result.setLastSeen(
+
+            latest.getMovementStatus() == MovementStatus.INSIDE
+                    ? latest.getEntryTime().toString()
+                    : latest.getExitTime().toString()
+
+    );
+
 }
+    result.setMovements(response);
+
+    result.setTotalRecords(
+
+            vehicleMovementRepository
+                    .countByVehicleNumber(vehicleNumber)
+
+    );
+
+    return result;
+}
+public long getVehicleCount(String vehicleNumber) {
+
+    return vehicleMovementRepository.countByVehicleNumber(vehicleNumber);
+
+}
+
 }

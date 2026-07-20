@@ -15,6 +15,4 @@ public class VehicleDetectionRequest {
 
     @NotBlank
     private String vehicleNumber;
-
-    private LocalDateTime capturedAt;
 }

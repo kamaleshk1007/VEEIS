@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>VEEIS Module</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <style>
+
+        .module-card{
+
+            background:#ffffff;
+
+            padding:30px;
+
+            border-radius:10px;
+
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+
+            margin-top:20px;
+
+        }
+
+        .module-card h2{
+
+            margin-bottom:15px;
+
+            color:#2c3e50;
+
+        }
+
+        .module-card p{
+
+            line-height:1.8;
+
+            color:#555;
+
+        }
+
+        .feature-list{
+
+            margin-top:25px;
+
+        }
+
+        .feature-list ul{
+
+            padding-left:25px;
+
+        }
+
+        .feature-list li{
+
+            margin-bottom:12px;
+
+        }
+
+        .status{
+
+            margin-top:30px;
+
+            padding:15px;
+
+            border-left:5px solid #f39c12;
+
+            background:#fff8e6;
+
+            font-weight:bold;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="content">
+
+        <h1>Module Information</h1>
+
+        <p>Vehicle Entry Exit Intelligent System (VEEIS)</p>
+
+        <section class="module-card">
+
+            <h2>Welcome</h2>
+
+            <p>
+
+                This page represents one of the functional modules of the
+                Vehicle Entry Exit Intelligent System (VEEIS).
+
+                Each module is designed to manage a specific part of the
+                system such as vehicle monitoring, camera management,
+                movement history, reporting, and system configuration.
+
+                As the project progresses, this placeholder page will be
+                replaced with the complete implementation of the selected
+                module.
+
+            </p>
+
+            <div class="feature-list">
+
+                <h3>Modules Available</h3>
+
+                <ul>
+
+                    <li><strong>Vehicle Monitoring</strong> - Monitor vehicles entering and exiting the campus in real time.</li>
+
+                    <li><strong>Movement History</strong> - View historical records of all detected vehicle movements.</li>
+
+                    <li><strong>Camera Management</strong> - Configure, enable, disable, and monitor surveillance cameras.</li>
+
+                    <li><strong>Reports</strong> - Generate daily, monthly, and custom vehicle movement reports.</li>
+
+                    <li><strong>Settings</strong> - Configure system preferences, security, and application settings.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="status">
+
+                🚧 This module is currently under development.
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

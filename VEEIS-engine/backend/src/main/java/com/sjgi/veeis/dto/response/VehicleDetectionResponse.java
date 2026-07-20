@@ -13,7 +13,7 @@ public class VehicleDetectionResponse {
 
     private String vehicleNumber;
 
-    private String cameraType;
+    private String eventType;
 
     private String movementStatus;
 

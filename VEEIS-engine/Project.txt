@@ -1,0 +1,2856 @@
+﻿=====================================================
+SECTION 1 - PROJECT OVERVIEW
+=====================================================
+Project Name: VEEIS-engine
+Root Directory: C:\PROJECTS\VEEIS\VEEIS-engine
+Total Files: 60
+Total Source Files: 59
+Programming Languages Used: Batch, CSS, HTML, Java, JavaScript, Markdown, Other, Properties, XML
+Frameworks Used: Spring Boot / Spring Framework
+Build Tools: Maven
+Database Technologies: H2, MySQL/MariaDB
+External Libraries: lombok, maven-compiler-plugin, mysql-connector-j, spring-boot-maven-plugin, spring-boot-starter-data-jpa, spring-boot-starter-parent, spring-boot-starter-test, spring-boot-starter-thymeleaf, spring-boot-starter-validation, spring-boot-starter-web, veeis-backend
+Overall Architecture: Java/Spring-style backend structure detected. Database scripts or migration resources detected.
+
+=====================================================
+SECTION 2 - COMPLETE DIRECTORY TREE
+=====================================================
+VEEIS-engine/
+├── backend/
+│   ├── .mvn/
+│   │   └── wrapper/
+│   │       └── maven-wrapper.properties
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/
+│   │   │   │       └── sjgi/
+│   │   │   │           └── veeis/
+│   │   │   │               ├── config/
+│   │   │   │               ├── constants/
+│   │   │   │               │   └── SystemConstants.java
+│   │   │   │               ├── controller/
+│   │   │   │               │   ├── api/
+│   │   │   │               │   │   ├── CameraController.java
+│   │   │   │               │   │   ├── DashboardController.java
+│   │   │   │               │   │   └── VehicleMovementController.java
+│   │   │   │               │   ├── view/
+│   │   │   │               │   │   └── ViewController.java
+│   │   │   │               │   └── ViewController.java
+│   │   │   │               ├── dto/
+│   │   │   │               │   ├── request/
+│   │   │   │               │   │   └── VehicleDetectionRequest.java
+│   │   │   │               │   └── response/
+│   │   │   │               │       ├── ApiResponse.java
+│   │   │   │               │       ├── DashboardStatisticsResponse.java
+│   │   │   │               │       ├── DashboardVehicleResponse.java
+│   │   │   │               │       ├── LatestMovementResponse.java
+│   │   │   │               │       ├── MovementHistoryResponse.java
+│   │   │   │               │       └── VehicleDetectionResponse.java
+│   │   │   │               ├── entity/
+│   │   │   │               │   ├── Camera.java
+│   │   │   │               │   ├── CameraStatus.java
+│   │   │   │               │   ├── CameraType.java
+│   │   │   │               │   ├── MovementStatus.java
+│   │   │   │               │   └── VehicleMovement.java
+│   │   │   │               ├── exception/
+│   │   │   │               │   ├── CameraInactiveException.java
+│   │   │   │               │   ├── CameraNotFoundException.java
+│   │   │   │               │   ├── GlobalExceptionHandler.java
+│   │   │   │               │   ├── VehicleAlreadyInsideException.java
+│   │   │   │               │   └── VehicleNotInsideException.java
+│   │   │   │               ├── mapper/
+│   │   │   │               ├── repository/
+│   │   │   │               │   ├── CameraRepository.java
+│   │   │   │               │   └── VehicleMovementRepository.java
+│   │   │   │               ├── service/
+│   │   │   │               │   ├── CameraService.java
+│   │   │   │               │   ├── DashboardService.java
+│   │   │   │               │   └── VehicleMovementService.java
+│   │   │   │               ├── util/
+│   │   │   │               │   └── ResponseBuilder.java
+│   │   │   │               └── VeeisBackendApplication.java
+│   │   │   └── resources/
+│   │   │       ├── static/
+│   │   │       │   ├── css/
+│   │   │       │   │   ├── base.css
+│   │   │       │   │   ├── components.css
+│   │   │       │   │   ├── dashboard.css
+│   │   │       │   │   └── responsive.css
+│   │   │       │   ├── icons/
+│   │   │       │   ├── images/
+│   │   │       │   └── js/
+│   │   │       │       ├── api.js
+│   │   │       │       ├── dashboard.js
+│   │   │       │       └── utils.js
+│   │   │       ├── templates/
+│   │   │       │   ├── camera/
+│   │   │       │   │   ├── add.html
+│   │   │       │   │   └── list.html
+│   │   │       │   ├── fragments/
+│   │   │       │   │   ├── footer.html
+│   │   │       │   │   ├── header.html
+│   │   │       │   │   └── sidebar.html
+│   │   │       │   ├── reports/
+│   │   │       │   ├── settings/
+│   │   │       │   ├── vehicle/
+│   │   │       │   │   └── movements.html
+│   │   │       │   ├── camera-list.html
+│   │   │       │   ├── dashboard.html
+│   │   │       │   ├── login.html
+│   │   │       │   ├── reports.html
+│   │   │       │   ├── settings.html
+│   │   │       │   └── vehicle-list.html
+│   │   │       └── application.properties
+│   │   └── test/
+│   │       └── java/
+│   │           └── com/
+│   │               └── sjgi/
+│   │                   └── veeis/
+│   │                       └── VeeisBackendApplicationTests.java
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── HELP.md
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── pom.xml
+├── database/
+│   └── schema_design.md
+├── docs/
+├── frontend/
+└── README.md
+
+=====================================================
+SECTION 3 - COMPLETE FILE CONTENT
+=====================================================
+==================================================
+FILE:
+backend/.gitattributes
+==================================================
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/.gitignore
+==================================================
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/.mvn/wrapper/maven-wrapper.properties
+==================================================
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/HELP.md
+==================================================
+# Getting Started
+
+### Reference Documentation
+For further reference, please consider the following sections:
+
+* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
+* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/3.5.16/maven-plugin)
+* [Create an OCI image](https://docs.spring.io/spring-boot/3.5.16/maven-plugin/build-image.html)
+* [Spring Web](https://docs.spring.io/spring-boot/3.5.16/reference/web/servlet.html)
+* [Spring Data JPA](https://docs.spring.io/spring-boot/3.5.16/reference/data/sql.html#data.sql.jpa-and-spring-data)
+* [Validation](https://docs.spring.io/spring-boot/3.5.16/reference/io/validation.html)
+
+### Guides
+The following guides illustrate how to use some features concretely:
+
+* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
+* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
+* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
+* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
+* [Accessing data with MySQL](https://spring.io/guides/gs/accessing-data-mysql/)
+* [Validation](https://spring.io/guides/gs/validating-form-input/)
+
+### Maven Parent overrides
+
+Due to Maven's design, elements are inherited from the parent POM to the project POM.
+While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
+To prevent this, the project POM contains empty overrides for these elements.
+If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/mvnw.cmd
+==================================================
+<# : batch portion
+@REM ----------------------------------------------------------------------------
+@REM Licensed to the Apache Software Foundation (ASF) under one
+@REM or more contributor license agreements.  See the NOTICE file
+@REM distributed with this work for additional information
+@REM regarding copyright ownership.  The ASF licenses this file
+@REM to you under the Apache License, Version 2.0 (the
+@REM "License"); you may not use this file except in compliance
+@REM with the License.  You may obtain a copy of the License at
+@REM
+@REM    http://www.apache.org/licenses/LICENSE-2.0
+@REM
+@REM Unless required by applicable law or agreed to in writing,
+@REM software distributed under the License is distributed on an
+@REM "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+@REM KIND, either express or implied.  See the License for the
+@REM specific language governing permissions and limitations
+@REM under the License.
+@REM ----------------------------------------------------------------------------
+
+@REM ----------------------------------------------------------------------------
+@REM Apache Maven Wrapper startup batch script, version 3.3.4
+@REM
+@REM Optional ENV vars
+@REM   MVNW_REPOURL - repo url base for downloading maven distribution
+@REM   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+@REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
+@REM ----------------------------------------------------------------------------
+
+@IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
+@SET __MVNW_CMD__=
+@SET __MVNW_ERROR__=
+@SET __MVNW_PSMODULEP_SAVE=%PSModulePath%
+@SET PSModulePath=
+@FOR /F "usebackq tokens=1* delims==" %%A IN (`powershell -noprofile "& {$scriptDir='%~dp0'; $script='%__MVNW_ARG0_NAME__%'; icm -ScriptBlock ([Scriptblock]::Create((Get-Content -Raw '%~f0'))) -NoNewScope}"`) DO @(
+  IF "%%A"=="MVN_CMD" (set __MVNW_CMD__=%%B) ELSE IF "%%B"=="" (echo %%A) ELSE (echo %%A=%%B)
+)
+@SET PSModulePath=%__MVNW_PSMODULEP_SAVE%
+@SET __MVNW_PSMODULEP_SAVE=
+@SET __MVNW_ARG0_NAME__=
+@SET MVNW_USERNAME=
+@SET MVNW_PASSWORD=
+@IF NOT "%__MVNW_CMD__%"=="" ("%__MVNW_CMD__%" %*)
+@echo Cannot start maven from wrapper >&2 && exit /b 1
+@GOTO :EOF
+: end batch / begin powershell #>
+
+$ErrorActionPreference = "Stop"
+if ($env:MVNW_VERBOSE -eq "true") {
+  $VerbosePreference = "Continue"
+}
+
+# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties
+$distributionUrl = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionUrl
+if (!$distributionUrl) {
+  Write-Error "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
+}
+
+switch -wildcard -casesensitive ( $($distributionUrl -replace '^.*/','') ) {
+  "maven-mvnd-*" {
+    $USE_MVND = $true
+    $distributionUrl = $distributionUrl -replace '-bin\.[^.]*$',"-windows-amd64.zip"
+    $MVN_CMD = "mvnd.cmd"
+    break
+  }
+  default {
+    $USE_MVND = $false
+    $MVN_CMD = $script -replace '^mvnw','mvn'
+    break
+  }
+}
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
+if ($env:MVNW_REPOURL) {
+  $MVNW_REPO_PATTERN = if ($USE_MVND -eq $False) { "/org/apache/maven/" } else { "/maven/mvnd/" }
+  $distributionUrl = "$env:MVNW_REPOURL$MVNW_REPO_PATTERN$($distributionUrl -replace "^.*$MVNW_REPO_PATTERN",'')"
+}
+$distributionUrlName = $distributionUrl -replace '^.*/',''
+$distributionUrlNameMain = $distributionUrlName -replace '\.[^.]*$','' -replace '-bin$',''
+
+$MAVEN_M2_PATH = "$HOME/.m2"
+if ($env:MAVEN_USER_HOME) {
+  $MAVEN_M2_PATH = "$env:MAVEN_USER_HOME"
+}
+
+if (-not (Test-Path -Path $MAVEN_M2_PATH)) {
+    New-Item -Path $MAVEN_M2_PATH -ItemType Directory | Out-Null
+}
+
+$MAVEN_WRAPPER_DISTS = $null
+if ((Get-Item $MAVEN_M2_PATH).Target[0] -eq $null) {
+  $MAVEN_WRAPPER_DISTS = "$MAVEN_M2_PATH/wrapper/dists"
+} else {
+  $MAVEN_WRAPPER_DISTS = (Get-Item $MAVEN_M2_PATH).Target[0] + "/wrapper/dists"
+}
+
+$MAVEN_HOME_PARENT = "$MAVEN_WRAPPER_DISTS/$distributionUrlNameMain"
+$MAVEN_HOME_NAME = ([System.Security.Cryptography.SHA256]::Create().ComputeHash([byte[]][char[]]$distributionUrl) | ForEach-Object {$_.ToString("x2")}) -join ''
+$MAVEN_HOME = "$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME"
+
+if (Test-Path -Path "$MAVEN_HOME" -PathType Container) {
+  Write-Verbose "found existing MAVEN_HOME at $MAVEN_HOME"
+  Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+  exit $?
+}
+
+if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
+  Write-Error "distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl"
+}
+
+# prepare tmp dir
+$TMP_DOWNLOAD_DIR_HOLDER = New-TemporaryFile
+$TMP_DOWNLOAD_DIR = New-Item -Itemtype Directory -Path "$TMP_DOWNLOAD_DIR_HOLDER.dir"
+$TMP_DOWNLOAD_DIR_HOLDER.Delete() | Out-Null
+trap {
+  if ($TMP_DOWNLOAD_DIR.Exists) {
+    try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+    catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+  }
+}
+
+New-Item -Itemtype Directory -Path "$MAVEN_HOME_PARENT" -Force | Out-Null
+
+# Download and Install Apache Maven
+Write-Verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
+Write-Verbose "Downloading from: $distributionUrl"
+Write-Verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
+
+$webclient = New-Object System.Net.WebClient
+if ($env:MVNW_USERNAME -and $env:MVNW_PASSWORD) {
+  $webclient.Credentials = New-Object System.Net.NetworkCredential($env:MVNW_USERNAME, $env:MVNW_PASSWORD)
+}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$webclient.DownloadFile($distributionUrl, "$TMP_DOWNLOAD_DIR/$distributionUrlName") | Out-Null
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+$distributionSha256Sum = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionSha256Sum
+if ($distributionSha256Sum) {
+  if ($USE_MVND) {
+    Write-Error "Checksum validation is not supported for maven-mvnd. `nPlease disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties."
+  }
+  Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash
+  if ((Get-FileHash "$TMP_DOWNLOAD_DIR/$distributionUrlName" -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) {
+    Write-Error "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated your Maven version, you need to update the specified distributionSha256Sum property."
+  }
+}
+
+# unzip and move
+Expand-Archive "$TMP_DOWNLOAD_DIR/$distributionUrlName" -DestinationPath "$TMP_DOWNLOAD_DIR" | Out-Null
+
+# Find the actual extracted directory name (handles snapshots where filename != directory name)
+$actualDistributionDir = ""
+
+# First try the expected directory name (for regular distributions)
+$expectedPath = Join-Path "$TMP_DOWNLOAD_DIR" "$distributionUrlNameMain"
+$expectedMvnPath = Join-Path "$expectedPath" "bin/$MVN_CMD"
+if ((Test-Path -Path $expectedPath -PathType Container) -and (Test-Path -Path $expectedMvnPath -PathType Leaf)) {
+  $actualDistributionDir = $distributionUrlNameMain
+}
+
+# If not found, search for any directory with the Maven executable (for snapshots)
+if (!$actualDistributionDir) {
+  Get-ChildItem -Path "$TMP_DOWNLOAD_DIR" -Directory | ForEach-Object {
+    $testPath = Join-Path $_.FullName "bin/$MVN_CMD"
+    if (Test-Path -Path $testPath -PathType Leaf) {
+      $actualDistributionDir = $_.Name
+    }
+  }
+}
+
+if (!$actualDistributionDir) {
+  Write-Error "Could not find Maven distribution directory in extracted archive"
+}
+
+Write-Verbose "Found extracted Maven distribution directory: $actualDistributionDir"
+Rename-Item -Path "$TMP_DOWNLOAD_DIR/$actualDistributionDir" -NewName $MAVEN_HOME_NAME | Out-Null
+try {
+  Move-Item -Path "$TMP_DOWNLOAD_DIR/$MAVEN_HOME_NAME" -Destination $MAVEN_HOME_PARENT | Out-Null
+} catch {
+  if (! (Test-Path -Path "$MAVEN_HOME" -PathType Container)) {
+    Write-Error "fail to move MAVEN_HOME"
+  }
+} finally {
+  try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+  catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+}
+
+Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/pom.xml
+==================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.16</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.sjgi.veeis</groupId>
+	<artifactId>veeis-backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/constants/SystemConstants.java
+==================================================
+package com.sjgi.veeis.constants;
+
+public final class SystemConstants {
+
+    private SystemConstants() {}
+
+    // Minimum seconds before the same vehicle can change state
+    public static final long MOVEMENT_COOLDOWN_SECONDS = 10;
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/controller/api/CameraController.java
+==================================================
+package com.sjgi.veeis.controller.api;
+
+import com.sjgi.veeis.entity.Camera;
+import com.sjgi.veeis.service.CameraService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+public class CameraController {
+
+    private final CameraService cameraService;
+
+    public CameraController(CameraService cameraService) {
+        this.cameraService = cameraService;
+    }
+
+    @GetMapping("/cameras")
+    public List<Camera> getAllCameras() {
+        return cameraService.getAllCameras();
+    }
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java
+==================================================
+package com.sjgi.veeis.controller.api;
+import java.util.List;
+import com.sjgi.veeis.dto.response.MovementHistoryResponse;
+import com.sjgi.veeis.dto.response.DashboardStatisticsResponse;
+import com.sjgi.veeis.dto.response.LatestMovementResponse;
+import com.sjgi.veeis.service.DashboardService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import com.sjgi.veeis.dto.response.LatestMovementResponse;
+import org.springframework.web.bind.annotation.RequestParam;
+import java.util.List;
+import com.sjgi.veeis.dto.response.MovementHistoryResponse;
+@RestController
+@RequestMapping("/api/v1/dashboard")
+public class DashboardController {
+
+    private final DashboardService dashboardService;
+
+    public DashboardController(DashboardService dashboardService) {
+        this.dashboardService = dashboardService;
+    }
+
+    @GetMapping("/statistics")
+    public DashboardStatisticsResponse statistics() {
+        return dashboardService.getStatistics();
+    }
+    @GetMapping("/latest")
+public LatestMovementResponse latest() {
+
+    return dashboardService.getLatestMovement();
+
+}
+@GetMapping("/history")
+public List<MovementHistoryResponse> history() {
+
+    return dashboardService.getRecentMovements();
+
+}
+@GetMapping("/search")
+public List<MovementHistoryResponse> search(
+        @RequestParam String vehicle) {
+
+    return dashboardService.searchVehicle(vehicle);
+
+}
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/controller/api/VehicleMovementController.java
+==================================================
+package com.sjgi.veeis.controller.api;
+
+import com.sjgi.veeis.dto.request.VehicleDetectionRequest;
+import com.sjgi.veeis.dto.response.VehicleDetectionResponse;
+import com.sjgi.veeis.service.VehicleMovementService;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/vehicle")
+public class VehicleMovementController {
+
+    private final VehicleMovementService vehicleMovementService;
+
+    public VehicleMovementController(VehicleMovementService vehicleMovementService) {
+        this.vehicleMovementService = vehicleMovementService;
+    }
+
+    @PostMapping("/detect")
+    public VehicleDetectionResponse detectVehicle(
+            @RequestBody VehicleDetectionRequest request) {
+
+        return vehicleMovementService.processDetection(request);
+    }
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/controller/view/ViewController.java
+==================================================
+package com.sjgi.veeis.controller.view;
+
+public class ViewController {
+    
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/controller/ViewController.java
+==================================================
+package com.sjgi.veeis.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class ViewController {
+
+    @GetMapping("/")
+    public String dashboard() {
+        return "dashboard";
+    }
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/request/VehicleDetectionRequest.java
+==================================================
+package com.sjgi.veeis.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+public class VehicleDetectionRequest {
+
+    @NotBlank
+    private String cameraCode;
+
+    @NotBlank
+    private String vehicleNumber;
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/response/ApiResponse.java
+==================================================
+package com.sjgi.veeis.dto.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+public class ApiResponse<T> {
+
+    private boolean success;
+
+    private String message;
+
+    private T data;
+
+    private LocalDateTime timestamp;
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/response/DashboardStatisticsResponse.java
+==================================================
+package com.sjgi.veeis.dto.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class DashboardStatisticsResponse {
+
+    private long vehiclesInside;
+
+    private long todayEntries;
+
+    private long todayExits;
+
+    private long activeCameras;
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/response/DashboardVehicleResponse.java
+==================================================
+public class DashboardVehicleResponse {
+
+    private String vehicleNumber;
+
+    private LocalDateTime entryTime;
+
+    private LocalDateTime exitTime;
+
+    private String movementStatus;
+
+    private Long monthlyVisits;
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/response/LatestMovementResponse.java
+==================================================
+package com.sjgi.veeis.dto.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class LatestMovementResponse {
+
+    private String vehicleNumber;
+
+    private String cameraCode;
+
+    private String cameraType;
+
+    private String movementStatus;
+
+    private String detectedAt;
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/response/MovementHistoryResponse.java
+==================================================
+package com.sjgi.veeis.dto.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class MovementHistoryResponse {
+
+    private String vehicleNumber;
+
+    private String entryCamera;
+
+    private String entryTime;
+
+    private String exitCamera;
+
+    private String exitTime;
+
+    private String movementStatus;
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/dto/response/VehicleDetectionResponse.java
+==================================================
+package com.sjgi.veeis.dto.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class VehicleDetectionResponse {
+
+    private boolean success;
+
+    private String message;
+
+    private String vehicleNumber;
+
+    private String eventType;
+
+    private String movementStatus;
+
+    private String detectedAt;
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/entity/Camera.java
+==================================================
+package com.sjgi.veeis.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name = "camera")
+@Getter
+@Setter
+public class Camera {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "camera_id")
+    private Long cameraId;
+
+    @Column(name = "camera_code", nullable = false, unique = true)
+    private String cameraCode;
+
+    @Column(name = "camera_name", nullable = false)
+    private String cameraName;
+
+    @Column(nullable = false)
+    private String location;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "camera_type", nullable = false)
+    private CameraType cameraType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CameraStatus status;
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/entity/CameraStatus.java
+==================================================
+package com.sjgi.veeis.entity;
+
+public enum CameraStatus {
+    ACTIVE,
+    INACTIVE
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/entity/CameraType.java
+==================================================
+package com.sjgi.veeis.entity;
+
+public enum CameraType {
+    ENTRY,
+    EXIT
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/entity/MovementStatus.java
+==================================================
+package com.sjgi.veeis.entity;
+
+public enum MovementStatus {
+    INSIDE,
+    OUTSIDE
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/entity/VehicleMovement.java
+==================================================
+package com.sjgi.veeis.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "vehicle_movement")
+@Getter
+@Setter
+public class VehicleMovement {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "movement_id")
+    private Long movementId;
+
+    @Column(name = "vehicle_number", nullable = false)
+    private String vehicleNumber;
+
+    @ManyToOne
+    @JoinColumn(name = "entry_camera_id", nullable = false)
+    private Camera entryCamera;
+
+    @Column(name = "entry_time", nullable = false)
+    private LocalDateTime entryTime;
+
+    @ManyToOne
+    @JoinColumn(name = "exit_camera_id")
+    private Camera exitCamera;
+
+    @Column(name = "exit_time")
+    private LocalDateTime exitTime;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "movement_status", nullable = false)
+    private MovementStatus movementStatus;
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/exception/CameraInactiveException.java
+==================================================
+package com.sjgi.veeis.exception;
+
+public class CameraInactiveException extends RuntimeException {
+
+    public CameraInactiveException(String message) {
+        super(message);
+    }
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/exception/CameraNotFoundException.java
+==================================================
+package com.sjgi.veeis.exception;
+
+public class CameraNotFoundException extends RuntimeException {
+
+    public CameraNotFoundException(String message) {
+        super(message);
+    }
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/exception/GlobalExceptionHandler.java
+==================================================
+package com.sjgi.veeis.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(CameraNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, Object> handleCameraNotFound(CameraNotFoundException ex) {
+
+        return Map.of(
+                "success", false,
+                "message", ex.getMessage(),
+                "timestamp", LocalDateTime.now()
+        );
+    }
+
+    @ExceptionHandler(CameraInactiveException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, Object> handleCameraInactive(CameraInactiveException ex) {
+
+        return Map.of(
+                "success", false,
+                "message", ex.getMessage(),
+                "timestamp", LocalDateTime.now()
+        );
+    }
+
+    @ExceptionHandler(VehicleAlreadyInsideException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleVehicleAlreadyInside(VehicleAlreadyInsideException ex) {
+
+        return Map.of(
+                "success", false,
+                "message", ex.getMessage(),
+                "timestamp", LocalDateTime.now()
+        );
+    }
+
+    @ExceptionHandler(VehicleNotInsideException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleVehicleNotInside(VehicleNotInsideException ex) {
+
+        return Map.of(
+                "success", false,
+                "message", ex.getMessage(),
+                "timestamp", LocalDateTime.now()
+        );
+    }
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/exception/VehicleAlreadyInsideException.java
+==================================================
+package com.sjgi.veeis.exception;
+
+public class VehicleAlreadyInsideException extends RuntimeException {
+
+    public VehicleAlreadyInsideException(String message) {
+        super(message);
+    }
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/exception/VehicleNotInsideException.java
+==================================================
+package com.sjgi.veeis.exception;
+
+public class VehicleNotInsideException extends RuntimeException {
+
+    public VehicleNotInsideException(String message) {
+        super(message);
+    }
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/repository/CameraRepository.java
+==================================================
+package com.sjgi.veeis.repository;
+
+import com.sjgi.veeis.entity.Camera;
+import com.sjgi.veeis.entity.CameraStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface CameraRepository extends JpaRepository<Camera, Long> {
+
+    Optional<Camera> findByCameraCode(String cameraCode);
+
+    long countByStatus(CameraStatus status);
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/repository/VehicleMovementRepository.java
+==================================================
+package com.sjgi.veeis.repository;
+
+import com.sjgi.veeis.entity.MovementStatus;
+import com.sjgi.veeis.entity.VehicleMovement;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+public interface VehicleMovementRepository
+        extends JpaRepository<VehicleMovement, Long> {
+
+    // Returns the latest active movement for a vehicle
+    Optional<VehicleMovement> findTopByVehicleNumberAndMovementStatusOrderByEntryTimeDesc(
+            String vehicleNumber,
+            MovementStatus movementStatus
+    );
+    Optional<VehicleMovement> findTopByVehicleNumberOrderByEntryTimeDesc(
+        String vehicleNumber    
+        );
+        
+    long countByMovementStatus(MovementStatus movementStatus);
+
+    long countByEntryTimeBetween(
+            LocalDateTime start,
+            LocalDateTime end
+    );
+
+    long countByExitTimeBetween(
+            LocalDateTime start,
+            LocalDateTime end
+    );
+
+    Optional<VehicleMovement> findFirstByOrderByEntryTimeDesc();
+
+    List<VehicleMovement> findTop20ByOrderByEntryTimeDesc();
+
+    List<VehicleMovement> findByVehicleNumberOrderByEntryTimeDesc(
+            String vehicleNumber
+    );
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/service/CameraService.java
+==================================================
+package com.sjgi.veeis.service;
+
+import com.sjgi.veeis.entity.Camera;
+import com.sjgi.veeis.repository.CameraRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class CameraService {
+
+    private final CameraRepository cameraRepository;
+
+    public CameraService(CameraRepository cameraRepository) {
+        this.cameraRepository = cameraRepository;
+    }
+
+    public List<Camera> getAllCameras() {
+        return cameraRepository.findAll();
+    }
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/service/DashboardService.java
+==================================================
+package com.sjgi.veeis.service;
+
+import com.sjgi.veeis.dto.response.DashboardStatisticsResponse;
+import com.sjgi.veeis.dto.response.LatestMovementResponse;
+import com.sjgi.veeis.dto.response.MovementHistoryResponse;
+import com.sjgi.veeis.entity.CameraStatus;
+import com.sjgi.veeis.entity.MovementStatus;
+import com.sjgi.veeis.entity.VehicleMovement;
+import com.sjgi.veeis.repository.CameraRepository;
+import com.sjgi.veeis.repository.VehicleMovementRepository;
+import org.springframework.stereotype.Service;
+import java.util.ArrayList;
+import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@Service
+public class DashboardService {
+
+    private final VehicleMovementRepository vehicleMovementRepository;
+    private final CameraRepository cameraRepository;
+
+    public DashboardService(
+            VehicleMovementRepository vehicleMovementRepository,
+            CameraRepository cameraRepository) {
+
+        this.vehicleMovementRepository = vehicleMovementRepository;
+        this.cameraRepository = cameraRepository;
+    }
+
+    public DashboardStatisticsResponse getStatistics() {
+
+        DashboardStatisticsResponse response =
+                new DashboardStatisticsResponse();
+
+        LocalDate today = LocalDate.now();
+
+        LocalDateTime start = today.atStartOfDay();
+        LocalDateTime end = today.plusDays(1).atStartOfDay();
+
+        response.setVehiclesInside(
+                vehicleMovementRepository.countByMovementStatus(
+                        MovementStatus.INSIDE
+                )
+        );
+
+        response.setTodayEntries(
+                vehicleMovementRepository.countByEntryTimeBetween(
+                        start,
+                        end
+                )
+        );
+
+        response.setTodayExits(
+                vehicleMovementRepository.countByExitTimeBetween(
+                        start,
+                        end
+                )
+        );
+
+        response.setActiveCameras(
+                cameraRepository.countByStatus(
+                        CameraStatus.ACTIVE
+                )
+        );
+
+        return response;
+    }
+
+    public LatestMovementResponse getLatestMovement() {
+
+        LatestMovementResponse response =
+                new LatestMovementResponse();
+
+        Optional<VehicleMovement> movement =
+                vehicleMovementRepository.findFirstByOrderByEntryTimeDesc();
+
+        if (movement.isEmpty()) {
+            return response;
+        }
+
+        VehicleMovement latest = movement.get();
+
+        response.setVehicleNumber(latest.getVehicleNumber());
+        response.setMovementStatus(latest.getMovementStatus().name());
+
+        if (latest.getMovementStatus() == MovementStatus.INSIDE) {
+
+            response.setCameraCode(
+                    latest.getEntryCamera().getCameraCode()
+            );
+
+            response.setCameraType(
+                    latest.getEntryCamera().getCameraType().name()
+            );
+
+            response.setDetectedAt(
+                    latest.getEntryTime().toString()
+            );
+
+        } else {
+
+            response.setCameraCode(
+                    latest.getExitCamera().getCameraCode()
+            );
+
+            response.setCameraType(
+                    latest.getExitCamera().getCameraType().name()
+            );
+
+            response.setDetectedAt(
+                    latest.getExitTime().toString()
+            );
+
+        }
+
+        return response;
+    }
+    public List<MovementHistoryResponse> getRecentMovements() {
+
+    List<VehicleMovement> movements =
+            vehicleMovementRepository.findTop20ByOrderByEntryTimeDesc();
+
+    List<MovementHistoryResponse> response =
+            new ArrayList<>();
+
+    for (VehicleMovement movement : movements) {
+
+        MovementHistoryResponse dto =
+                new MovementHistoryResponse();
+
+        dto.setVehicleNumber(
+                movement.getVehicleNumber()
+        );
+
+        dto.setEntryCamera(
+                movement.getEntryCamera().getCameraCode()
+        );
+
+        dto.setEntryTime(
+                movement.getEntryTime().toString()
+        );
+
+        if (movement.getExitCamera() != null) {
+
+            dto.setExitCamera(
+                    movement.getExitCamera().getCameraCode()
+            );
+
+        }
+
+        if (movement.getExitTime() != null) {
+
+            dto.setExitTime(
+                    movement.getExitTime().toString()
+            );
+
+        }
+
+        dto.setMovementStatus(
+                movement.getMovementStatus().name()
+        );
+
+        response.add(dto);
+    }
+
+    return response;
+}
+public List<MovementHistoryResponse> searchVehicle(String vehicleNumber) {
+
+    List<VehicleMovement> movements =
+            vehicleMovementRepository
+                    .findByVehicleNumberOrderByEntryTimeDesc(vehicleNumber);
+
+    List<MovementHistoryResponse> response =
+            new ArrayList<>();
+
+    for (VehicleMovement movement : movements) {
+
+        MovementHistoryResponse dto =
+                new MovementHistoryResponse();
+
+        dto.setVehicleNumber(movement.getVehicleNumber());
+
+        dto.setEntryCamera(
+                movement.getEntryCamera().getCameraCode()
+        );
+
+        dto.setEntryTime(
+                movement.getEntryTime().toString()
+        );
+
+        if (movement.getExitCamera() != null) {
+            dto.setExitCamera(
+                    movement.getExitCamera().getCameraCode()
+            );
+        }
+
+        if (movement.getExitTime() != null) {
+            dto.setExitTime(
+                    movement.getExitTime().toString()
+            );
+        }
+
+        dto.setMovementStatus(
+                movement.getMovementStatus().name()
+        );
+
+        response.add(dto);
+    }
+
+    return response;
+}
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/service/VehicleMovementService.java
+==================================================
+package com.sjgi.veeis.service;
+
+import com.sjgi.veeis.dto.request.VehicleDetectionRequest;
+import com.sjgi.veeis.dto.response.VehicleDetectionResponse;
+import com.sjgi.veeis.entity.*;
+import com.sjgi.veeis.exception.CameraInactiveException;
+import com.sjgi.veeis.exception.CameraNotFoundException;
+
+import com.sjgi.veeis.repository.CameraRepository;
+import com.sjgi.veeis.repository.VehicleMovementRepository;
+import org.springframework.stereotype.Service;
+import com.sjgi.veeis.constants.SystemConstants;
+
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@Service
+public class VehicleMovementService {
+
+    private final CameraRepository cameraRepository;
+    private final VehicleMovementRepository vehicleMovementRepository;
+
+    public VehicleMovementService(
+            CameraRepository cameraRepository,
+            VehicleMovementRepository vehicleMovementRepository) {
+
+        this.cameraRepository = cameraRepository;
+        this.vehicleMovementRepository = vehicleMovementRepository;
+    }
+
+   public VehicleDetectionResponse processDetection(VehicleDetectionRequest request) {
+
+    Camera camera = validateCamera(request);
+    Optional<VehicleMovement> lastMovement =
+            vehicleMovementRepository.findTopByVehicleNumberOrderByEntryTimeDesc(
+                    request.getVehicleNumber()
+            );
+
+    if (lastMovement.isPresent()) {
+
+        VehicleMovement movement = lastMovement.get();
+
+        LocalDateTime lastMovementTime =
+                movement.getExitTime() != null
+                        ? movement.getExitTime()
+                        : movement.getEntryTime();
+
+        Duration duration =
+                Duration.between(lastMovementTime, LocalDateTime.now());
+
+        if (duration.getSeconds() < SystemConstants.MOVEMENT_COOLDOWN_SECONDS) {
+
+            return createErrorResponse(
+                    "Vehicle movement ignored. Cooldown period is active.",
+                    request.getVehicleNumber(),
+                    LocalDateTime.now().toString()
+            );
+        }
+    }
+    Optional<VehicleMovement> activeMovement =
+       vehicleMovementRepository.findTopByVehicleNumberAndMovementStatusOrderByEntryTimeDesc(
+        request.getVehicleNumber(),
+        MovementStatus.INSIDE
+);
+    // Vehicle is outside -> ENTRY
+    if (activeMovement.isEmpty()) {
+
+        VehicleMovement movement = createEntryMovement(camera, request);
+
+        vehicleMovementRepository.save(movement);
+
+        return createSuccessResponse(
+                "Vehicle entered successfully.",
+                request.getVehicleNumber(),
+                "ENTRY",
+                MovementStatus.INSIDE.name(),
+                movement.getEntryTime().toString()
+        );
+    }
+
+    // Vehicle is inside -> EXIT
+    VehicleMovement movement = activeMovement.get();
+    movement.setExitCamera(camera);
+    movement.setExitTime(LocalDateTime.now());
+    movement.setMovementStatus(MovementStatus.OUTSIDE);
+
+    vehicleMovementRepository.save(movement);
+
+    return createSuccessResponse(
+            "Vehicle exited successfully.",
+            request.getVehicleNumber(),
+            "EXIT",
+            MovementStatus.OUTSIDE.name(),
+            movement.getExitTime().toString()
+    );
+}
+    private Camera validateCamera(VehicleDetectionRequest request) {
+
+        Optional<Camera> camera =
+                cameraRepository.findByCameraCode(request.getCameraCode());
+
+        if (camera.isEmpty()) {
+            throw new CameraNotFoundException("Camera not found.");
+        }
+
+        if (camera.get().getStatus() == CameraStatus.INACTIVE) {
+            throw new CameraInactiveException("Camera is inactive.");
+        }
+
+        return camera.get();
+    }
+
+   private VehicleMovement createEntryMovement(
+            Camera camera,
+            VehicleDetectionRequest request) {
+
+        VehicleMovement movement = new VehicleMovement();
+
+        movement.setVehicleNumber(request.getVehicleNumber());
+        movement.setEntryCamera(camera);
+        movement.setEntryTime(LocalDateTime.now());
+        movement.setMovementStatus(MovementStatus.INSIDE);
+
+        return movement;
+    }
+
+    private VehicleDetectionResponse createSuccessResponse(
+            String message,
+            String vehicleNumber,
+            String eventType,
+            String movementStatus,
+            String detectedAt) {
+
+        VehicleDetectionResponse response = new VehicleDetectionResponse();
+
+        response.setSuccess(true);
+        response.setMessage(message);
+        response.setVehicleNumber(vehicleNumber);
+        response.setEventType(eventType);
+        response.setMovementStatus(movementStatus);
+        response.setDetectedAt(detectedAt);
+
+        return response;
+    }
+
+    private VehicleDetectionResponse createErrorResponse(
+            String message,
+            String vehicleNumber,
+            String detectedAt) {
+
+        VehicleDetectionResponse response = new VehicleDetectionResponse();
+
+        response.setSuccess(false);
+        response.setMessage(message);
+        response.setVehicleNumber(vehicleNumber);
+        response.setDetectedAt(detectedAt);
+
+        return response;
+    }
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/util/ResponseBuilder.java
+==================================================
+package com.sjgi.veeis.util;
+
+import com.sjgi.veeis.dto.response.ApiResponse;
+
+import java.time.LocalDateTime;
+
+public class ResponseBuilder {
+
+    public static <T> ApiResponse<T> success(String message, T data){
+
+        ApiResponse<T> response=new ApiResponse<>();
+
+        response.setSuccess(true);
+        response.setMessage(message);
+        response.setData(data);
+        response.setTimestamp(LocalDateTime.now());
+
+        return response;
+
+    }
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/java/com/sjgi/veeis/VeeisBackendApplication.java
+==================================================
+package com.sjgi.veeis;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class VeeisBackendApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(VeeisBackendApplication.class, args);
+	}
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/application.properties
+==================================================
+spring.application.name=veeis-backend
+
+# MySQL Database Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/veeis_db
+spring.datasource.username=Security@sjgi
+spring.datasource.password=Security@sjgi
+
+# JPA / Hibernate Configuration
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# MySQL Dialect
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/css/base.css
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/css/components.css
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/css/dashboard.css
+==================================================
+/* ==========================
+   GLOBAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+
+    height:70px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.logo-section h2{
+
+    color:#2563eb;
+
+}
+
+.logo-section span{
+
+    font-size:13px;
+
+    color:#666;
+
+}
+
+.header-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.header button{
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}
+
+/* ==========================
+   LAYOUT
+========================== */
+
+.layout{
+
+    display:flex;
+
+    min-height:calc(100vh - 120px);
+
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+
+    width:250px;
+
+    background:#1f2937;
+
+    color:white;
+
+    padding-top:25px;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    margin:5px 0;
+
+}
+
+.sidebar a{
+
+    display:block;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 25px;
+
+}
+
+.sidebar a:hover{
+
+    background:#374151;
+
+}
+
+/* ==========================
+   CONTENT
+========================== */
+
+.content{
+
+    flex:1;
+
+    padding:30px;
+
+}
+
+.content h1{
+
+    margin-bottom:10px;
+
+}
+
+.content p{
+
+    color:#666;
+
+    margin-bottom:30px;
+
+}
+
+/* ==========================
+   DASHBOARD CARDS
+========================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:10px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.card h3{
+
+    color:#444;
+
+    margin-bottom:15px;
+
+}
+
+.card span{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:#2563eb;
+
+}
+
+/* ==========================
+   SEARCH
+========================== */
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:8px;
+
+    border:1px solid #ccc;
+
+    margin-bottom:25px;
+
+}
+
+/* ==========================
+   TABLE
+========================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:15px;
+
+}
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+
+    background:white;
+
+    height:50px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:0 -2px 8px rgba(0,0,0,.08);
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/css/responsive.css
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/js/api.js
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/js/dashboard.js
+==================================================
+async function loadStatistics() {
+
+    const response =
+        await fetch("/api/v1/dashboard/statistics");
+
+    const data =
+        await response.json();
+
+    document.getElementById("vehiclesInside").innerText =
+        data.vehiclesInside;
+
+    document.getElementById("todayEntries").innerText =
+        data.todayEntries;
+
+    document.getElementById("todayExits").innerText =
+        data.todayExits;
+
+    document.getElementById("activeCameras").innerText =
+        data.activeCameras;
+
+}
+
+async function loadLatest() {
+
+    const response =
+        await fetch("/api/v1/dashboard/latest");
+
+    const data =
+        await response.json();
+
+    document.getElementById("latestVehicle").innerText =
+        data.vehicleNumber;
+
+    document.getElementById("latestCamera").innerText =
+        data.cameraCode;
+
+    document.getElementById("latestStatus").innerText =
+        data.movementStatus;
+
+    document.getElementById("latestTime").innerText =
+        data.detectedAt;
+
+}
+
+function populateTable(data) {
+
+    const table =
+        document.getElementById("movementTable");
+
+    table.innerHTML = "";
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+
+        <tr>
+
+            <td colspan="6">
+
+                No vehicle found.
+
+            </td>
+
+        </tr>
+
+        `;
+
+        return;
+
+    }
+
+    data.forEach(movement => {
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${movement.vehicleNumber}</td>
+
+            <td>${movement.entryCamera}</td>
+
+            <td>${movement.entryTime}</td>
+
+            <td>${movement.exitCamera ?? "-"}</td>
+
+            <td>${movement.exitTime ?? "-"}</td>
+
+            <td>${movement.movementStatus}</td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+async function loadHistory() {
+
+    const response =
+        await fetch("/api/v1/dashboard/history");
+
+    const data =
+        await response.json();
+
+    populateTable(data);
+
+}
+
+async function searchVehicle() {
+
+    const vehicle =
+
+        document.getElementById("searchVehicle")
+
+        .value
+
+        .trim()
+
+        .toUpperCase();
+
+    if (vehicle === "") {
+
+        loadHistory();
+
+        return;
+
+    }
+
+    const response =
+        await fetch(
+
+            "/api/v1/dashboard/search?vehicle=" + vehicle
+
+        );
+
+    const data =
+        await response.json();
+
+    populateTable(data);
+
+}
+
+async function refreshDashboard() {
+
+    await loadStatistics();
+
+    await loadLatest();
+
+    const searchText =
+        document.getElementById("searchVehicle").value.trim();
+
+    if (searchText === "") {
+
+        await loadHistory();
+
+    }
+
+}
+
+refreshDashboard();
+
+setInterval(refreshDashboard, 5000);
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/static/js/utils.js
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/camera/add.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/camera/list.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/camera-list.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/dashboard.html
+==================================================
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>VEEIS Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="content">
+
+        <h1>Dashboard</h1>
+
+        <p>Vehicle Entry Exit Intelligent System</p>
+
+        <!-- Statistics -->
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Vehicles Inside</h3>
+                <span id="vehiclesInside">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Today's Entries</h3>
+                <span id="todayEntries">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Today's Exits</h3>
+                <span id="todayExits">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Active Cameras</h3>
+                <span id="activeCameras">0</span>
+            </div>
+
+        </section>
+
+        <section class="latest-card">
+
+            <h2>Latest Detection</h2>
+
+            <table class="latest-table">
+
+                <tbody>
+
+                <tr>
+                    <th>Vehicle</th>
+                    <td id="latestVehicle">--</td>
+                </tr>
+
+                <tr>
+                    <th>Camera</th>
+                    <td id="latestCamera">--</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td id="latestStatus">--</td>
+                </tr>
+
+                <tr>
+                    <th>Detected At</th>
+                    <td id="latestTime">--</td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="search-section">
+
+            <input
+
+                    id="searchVehicle"
+
+                    type="text"
+
+                    placeholder="Search Vehicle Number"
+
+                    autocomplete="off"
+
+                    onkeyup="searchVehicle()">
+
+        </section>
+
+        <section class="history-section">
+
+            <table class="history-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>Vehicle</th>
+
+                    <th>Entry Camera</th>
+
+                    <th>Entry Time</th>
+
+                    <th>Exit Camera</th>
+
+                    <th>Exit Time</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="movementTable">
+
+                <tr>
+
+                    <td colspan="6">
+
+                        Loading...
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+
+</html>
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/fragments/footer.html
+==================================================
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<footer th:fragment="footer" class="footer">
+
+    <p>
+        St. Joseph Institute of Technology |
+        VEEIS Version 1.0
+    </p>
+
+</footer>
+
+</body>
+</html>
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/fragments/header.html
+==================================================
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<header th:fragment="header" class="header">
+
+    <div class="logo-section">
+        <h2>VEEIS</h2>
+        <span>Vehicle Entry Exit Intelligent System</span>
+    </div>
+
+    <div class="header-right">
+
+        <button class="notification-btn">
+            Notifications
+        </button>
+
+        <span class="user-name">
+            Administrator
+        </span>
+
+        <button class="logout-btn">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+</body>
+</html>
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/fragments/sidebar.html
+==================================================
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside th:fragment="sidebar" class="sidebar">
+
+    <ul>
+
+        <li>
+            <a th:href="@{/}">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Vehicle Monitoring
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Camera Management
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Movement History
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Reports
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                Settings
+            </a>
+        </li>
+
+    </ul>
+
+</aside>
+
+</body>
+</html>
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/login.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/reports.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/settings.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/vehicle/movements.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/main/resources/templates/vehicle-list.html
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+backend/src/test/java/com/sjgi/veeis/VeeisBackendApplicationTests.java
+==================================================
+package com.sjgi.veeis;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class VeeisBackendApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+database/schema_design.md
+==================================================
+# VEEIS Database Schema
+
+Tables
+
+1. camera
+2. vehicle
+3. vehicle_event
+4. event_image
+
+==================================================
+END FILE
+==================================================
+
+==================================================
+FILE:
+README.md
+==================================================
+
+
+==================================================
+END FILE
+==================================================
+
+=====================================================
+FINAL SECTION - PROJECT SUMMARY
+=====================================================
+Folder statistics:
+.: 1 files directly
+backend: 6 files directly
+backend/.mvn: 0 files directly
+backend/.mvn/wrapper: 1 files directly
+backend/src: 0 files directly
+backend/src/main: 0 files directly
+backend/src/main/java: 0 files directly
+backend/src/main/java/com: 0 files directly
+backend/src/main/java/com/sjgi: 0 files directly
+backend/src/main/java/com/sjgi/veeis: 1 files directly
+backend/src/main/java/com/sjgi/veeis/config: 0 files directly
+backend/src/main/java/com/sjgi/veeis/constants: 1 files directly
+backend/src/main/java/com/sjgi/veeis/controller: 1 files directly
+backend/src/main/java/com/sjgi/veeis/controller/api: 3 files directly
+backend/src/main/java/com/sjgi/veeis/controller/view: 1 files directly
+backend/src/main/java/com/sjgi/veeis/dto: 0 files directly
+backend/src/main/java/com/sjgi/veeis/dto/request: 1 files directly
+backend/src/main/java/com/sjgi/veeis/dto/response: 6 files directly
+backend/src/main/java/com/sjgi/veeis/entity: 5 files directly
+backend/src/main/java/com/sjgi/veeis/exception: 5 files directly
+backend/src/main/java/com/sjgi/veeis/mapper: 0 files directly
+backend/src/main/java/com/sjgi/veeis/repository: 2 files directly
+backend/src/main/java/com/sjgi/veeis/service: 3 files directly
+backend/src/main/java/com/sjgi/veeis/util: 1 files directly
+backend/src/main/resources: 1 files directly
+backend/src/main/resources/static: 0 files directly
+backend/src/main/resources/static/css: 4 files directly
+backend/src/main/resources/static/icons: 0 files directly
+backend/src/main/resources/static/images: 0 files directly
+backend/src/main/resources/static/js: 3 files directly
+backend/src/main/resources/templates: 6 files directly
+backend/src/main/resources/templates/camera: 2 files directly
+backend/src/main/resources/templates/fragments: 3 files directly
+backend/src/main/resources/templates/reports: 0 files directly
+backend/src/main/resources/templates/settings: 0 files directly
+backend/src/main/resources/templates/vehicle: 1 files directly
+backend/src/test: 0 files directly
+backend/src/test/java: 0 files directly
+backend/src/test/java/com: 0 files directly
+backend/src/test/java/com/sjgi: 0 files directly
+backend/src/test/java/com/sjgi/veeis: 1 files directly
+database: 1 files directly
+docs: 0 files directly
+frontend: 0 files directly
+
+Language statistics:
+Batch: 1
+CSS: 4
+HTML: 12
+Java: 31
+JavaScript: 3
+Markdown: 3
+Other: 2
+Properties: 2
+XML: 1
+
+Package structure:
+backend/src/main/java/com/sjgi/veeis/constants/SystemConstants.java:1: package com.sjgi.veeis.constants;
+backend/src/main/java/com/sjgi/veeis/controller/api/CameraController.java:1: package com.sjgi.veeis.controller.api;
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:1: package com.sjgi.veeis.controller.api;
+backend/src/main/java/com/sjgi/veeis/controller/api/VehicleMovementController.java:1: package com.sjgi.veeis.controller.api;
+backend/src/main/java/com/sjgi/veeis/controller/view/ViewController.java:1: package com.sjgi.veeis.controller.view;
+backend/src/main/java/com/sjgi/veeis/controller/ViewController.java:1: package com.sjgi.veeis.controller;
+backend/src/main/java/com/sjgi/veeis/dto/request/VehicleDetectionRequest.java:1: package com.sjgi.veeis.dto.request;
+backend/src/main/java/com/sjgi/veeis/dto/response/ApiResponse.java:1: package com.sjgi.veeis.dto.response;
+backend/src/main/java/com/sjgi/veeis/dto/response/DashboardStatisticsResponse.java:1: package com.sjgi.veeis.dto.response;
+backend/src/main/java/com/sjgi/veeis/dto/response/LatestMovementResponse.java:1: package com.sjgi.veeis.dto.response;
+backend/src/main/java/com/sjgi/veeis/dto/response/MovementHistoryResponse.java:1: package com.sjgi.veeis.dto.response;
+backend/src/main/java/com/sjgi/veeis/dto/response/VehicleDetectionResponse.java:1: package com.sjgi.veeis.dto.response;
+backend/src/main/java/com/sjgi/veeis/entity/Camera.java:1: package com.sjgi.veeis.entity;
+backend/src/main/java/com/sjgi/veeis/entity/CameraStatus.java:1: package com.sjgi.veeis.entity;
+backend/src/main/java/com/sjgi/veeis/entity/CameraType.java:1: package com.sjgi.veeis.entity;
+backend/src/main/java/com/sjgi/veeis/entity/MovementStatus.java:1: package com.sjgi.veeis.entity;
+backend/src/main/java/com/sjgi/veeis/entity/VehicleMovement.java:1: package com.sjgi.veeis.entity;
+backend/src/main/java/com/sjgi/veeis/exception/CameraInactiveException.java:1: package com.sjgi.veeis.exception;
+backend/src/main/java/com/sjgi/veeis/exception/CameraNotFoundException.java:1: package com.sjgi.veeis.exception;
+backend/src/main/java/com/sjgi/veeis/exception/GlobalExceptionHandler.java:1: package com.sjgi.veeis.exception;
+backend/src/main/java/com/sjgi/veeis/exception/VehicleAlreadyInsideException.java:1: package com.sjgi.veeis.exception;
+backend/src/main/java/com/sjgi/veeis/exception/VehicleNotInsideException.java:1: package com.sjgi.veeis.exception;
+backend/src/main/java/com/sjgi/veeis/repository/CameraRepository.java:1: package com.sjgi.veeis.repository;
+backend/src/main/java/com/sjgi/veeis/repository/VehicleMovementRepository.java:1: package com.sjgi.veeis.repository;
+backend/src/main/java/com/sjgi/veeis/service/CameraService.java:1: package com.sjgi.veeis.service;
+backend/src/main/java/com/sjgi/veeis/service/DashboardService.java:1: package com.sjgi.veeis.service;
+backend/src/main/java/com/sjgi/veeis/service/VehicleMovementService.java:1: package com.sjgi.veeis.service;
+backend/src/main/java/com/sjgi/veeis/util/ResponseBuilder.java:1: package com.sjgi.veeis.util;
+backend/src/main/java/com/sjgi/veeis/VeeisBackendApplication.java:1: package com.sjgi.veeis;
+backend/src/test/java/com/sjgi/veeis/VeeisBackendApplicationTests.java:1: package com.sjgi.veeis;
+
+Spring Boot modules:
+backend/src/main/java/com/sjgi/veeis/controller/api/CameraController.java:10: @RestController
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:15: @RestController
+backend/src/main/java/com/sjgi/veeis/controller/api/VehicleMovementController.java:8: @RestController
+backend/src/main/java/com/sjgi/veeis/controller/ViewController.java:6: @Controller
+backend/src/main/java/com/sjgi/veeis/exception/GlobalExceptionHandler.java:9: @RestControllerAdvice
+backend/src/main/java/com/sjgi/veeis/service/CameraService.java:9: @Service
+backend/src/main/java/com/sjgi/veeis/service/DashboardService.java:18: @Service
+backend/src/main/java/com/sjgi/veeis/service/VehicleMovementService.java:18: @Service
+backend/src/main/java/com/sjgi/veeis/VeeisBackendApplication.java:6: @SpringBootApplication
+
+Python modules:
+None detected
+
+Frontend modules:
+None detected
+
+Database schema files:
+database/schema_design.md
+
+REST endpoints discovered:
+backend/src/main/java/com/sjgi/veeis/controller/api/CameraController.java:19: @GetMapping("/cameras")
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:16: @RequestMapping("/api/v1/dashboard")
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:25: @GetMapping("/statistics")
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:29: @GetMapping("/latest")
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:35: @GetMapping("/history")
+backend/src/main/java/com/sjgi/veeis/controller/api/DashboardController.java:41: @GetMapping("/search")
+backend/src/main/java/com/sjgi/veeis/controller/api/VehicleMovementController.java:18: @PostMapping("/detect")
+backend/src/main/java/com/sjgi/veeis/controller/api/VehicleMovementController.java:9: @RequestMapping("/api/v1/vehicle")
+backend/src/main/java/com/sjgi/veeis/controller/ViewController.java:9: @GetMapping("/")
+
+Configuration files:
+backend/.gitattributes
+backend/.gitignore
+backend/.mvn/wrapper/maven-wrapper.properties
+backend/pom.xml
+backend/src/main/resources/application.properties
+README.md
+
+Build instructions:
+Maven: mvn clean package
+
+Run instructions:
+Spring Boot: mvn spring-boot:run or gradlew bootRun, depending on module build files.
+
+Environment requirements:
+Java JDK
+Maven
+
+Third-party dependencies:
+lombok
+maven-compiler-plugin
+mysql-connector-j
+spring-boot-maven-plugin
+spring-boot-starter-data-jpa
+spring-boot-starter-parent
+spring-boot-starter-test
+spring-boot-starter-thymeleaf
+spring-boot-starter-validation
+spring-boot-starter-web
+veeis-backend

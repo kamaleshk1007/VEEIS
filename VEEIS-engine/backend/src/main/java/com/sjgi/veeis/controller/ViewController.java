@@ -10,4 +10,10 @@ public class ViewController {
     public String dashboard() {
         return "dashboard";
     }
+
+    @GetMapping("/reports")
+    public String reports() {
+        return "reports";
+    }
+
 }

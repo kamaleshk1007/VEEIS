@@ -69,29 +69,33 @@ function populateTable(data) {
 
     }
 
+    let html = "";
+
     data.forEach(movement => {
 
-        table.innerHTML += `
+        html += `
 
         <tr>
 
+            <td>${movement.serialNumber}</td>
+
             <td>${movement.vehicleNumber}</td>
 
-            <td>${movement.entryCamera}</td>
-
             <td>${movement.entryTime}</td>
-
-            <td>${movement.exitCamera ?? "-"}</td>
 
             <td>${movement.exitTime ?? "-"}</td>
 
             <td>${movement.movementStatus}</td>
+
+            <td>${movement.monthlyVisits}</td>
 
         </tr>
 
         `;
 
     });
+
+    table.innerHTML = html;
 
 }
 
@@ -105,19 +109,18 @@ async function loadHistory() {
 
     populateTable(data);
 
+    document.getElementById("searchCount").innerText =
+        `Showing latest ${data.length} records`;
+
 }
 
 async function searchVehicle() {
 
     const vehicle =
-
         document.getElementById("searchVehicle")
-
-        .value
-
-        .trim()
-
-        .toUpperCase();
+            .value
+            .trim()
+            .toUpperCase();
 
     if (vehicle === "") {
 
@@ -129,15 +132,20 @@ async function searchVehicle() {
 
     const response =
         await fetch(
-
             "/api/v1/dashboard/search?vehicle=" + vehicle
-
         );
 
     const data =
         await response.json();
+populateTable(data.movements);
 
-    populateTable(data);
+document.getElementById("searchCount").innerHTML = `
+<b>${data.vehicleNumber}</b><br>
+Total Records : ${data.totalRecords}<br>
+Monthly Visits : ${data.monthlyVisits}<br>
+Current Status : ${data.currentStatus}<br>
+Last Seen : ${data.lastSeen}
+`;
 
 }
 
@@ -148,7 +156,9 @@ async function refreshDashboard() {
     await loadLatest();
 
     const searchText =
-        document.getElementById("searchVehicle").value.trim();
+        document.getElementById("searchVehicle")
+            .value
+            .trim();
 
     if (searchText === "") {
 
