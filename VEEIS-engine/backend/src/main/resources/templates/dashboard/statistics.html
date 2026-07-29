@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<section th:fragment="statistics" class="statistics-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-left">
+
+            <span class="stat-title">Vehicles Inside</span>
+
+            <h2 id="vehiclesInside">0</h2>
+
+            <span class="stat-description">
+                Currently Inside Campus
+            </span>
+
+        </div>
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-car"></i>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-left">
+
+            <span class="stat-title">Today's Entries</span>
+
+            <h2 id="todayEntries">0</h2>
+
+            <span class="stat-description">
+                Recorded Today
+            </span>
+
+        </div>
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-left">
+
+            <span class="stat-title">Today's Exits</span>
+
+            <h2 id="todayExits">0</h2>
+
+            <span class="stat-description">
+                Recorded Today
+            </span>
+
+        </div>
+
+        <div class="stat-icon orange">
+
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-left">
+
+            <span class="stat-title">Active Cameras</span>
+
+            <h2 id="activeCameras">0</h2>
+
+            <span class="stat-description">
+                Operational
+            </span>
+
+        </div>
+
+        <div class="stat-icon gray">
+
+            <i class="fa-solid fa-video"></i>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

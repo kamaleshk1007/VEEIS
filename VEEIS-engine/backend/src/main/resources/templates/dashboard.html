@@ -7,7 +7,19 @@
 
     <title>VEEIS Dashboard</title>
 
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/css/cards.css}">
+    <link rel="stylesheet" th:href="@{/css/table.css}">
+    <link rel="stylesheet" th:href="@{/css/forms.css}">
+    <link rel="stylesheet" th:href="@{/css/badge.css}">
+    <link rel="stylesheet" th:href="@{/css/modal.css}">
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
@@ -21,130 +33,13 @@
 
     <main class="content">
 
-        <h1>Dashboard</h1>
+        <div th:replace="~{dashboard/statistics :: statistics}"></div>
 
-        <p>Vehicle Entry Exit Intelligent System</p>
+        <div th:replace="~{dashboard/latest-detection :: latestDetection}"></div>
 
-        <!-- Statistics -->
+        <div th:replace="~{dashboard/search-toolbar :: searchToolbar}"></div>
 
-        <section class="cards">
-
-            <div class="card">
-                <h3>Vehicles Inside</h3>
-                <span id="vehiclesInside">0</span>
-            </div>
-
-            <div class="card">
-                <h3>Today's Entries</h3>
-                <span id="todayEntries">0</span>
-            </div>
-
-            <div class="card">
-                <h3>Today's Exits</h3>
-                <span id="todayExits">0</span>
-            </div>
-
-            <div class="card">
-                <h3>Active Cameras</h3>
-                <span id="activeCameras">0</span>
-            </div>
-
-        </section>
-
-        <!-- Latest Detection -->
-
-        <section class="latest-card">
-
-            <h2>Latest Detection</h2>
-
-            <table class="latest-table">
-
-                <tbody>
-
-                <tr>
-                    <th>Vehicle</th>
-                    <td id="latestVehicle">--</td>
-                </tr>
-
-                <tr>
-                    <th>Camera</th>
-                    <td id="latestCamera">--</td>
-                </tr>
-
-                <tr>
-                    <th>Status</th>
-                    <td id="latestStatus">--</td>
-                </tr>
-
-                <tr>
-                    <th>Detected At</th>
-                    <td id="latestTime">--</td>
-                </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
-
-        <!-- Search -->
-
-        <section class="search-section">
-
-            <input
-                    id="searchVehicle"
-                    type="text"
-                    placeholder="Search Vehicle Number"
-                    autocomplete="off"
-                    onkeyup="searchVehicle()">
-
-        </section>
-        <p id="searchCount" style="margin:10px 0;font-weight:600;">
-    Showing latest 20 records
-</p>
-        <!-- Recent Movements -->
-
-        <section class="history-section">
-
-            <table class="history-table">
-
-                <thead>
-
-                <tr>
-
-                    <th>S.No</th>
-
-                    <th>Vehicle Number</th>
-
-                    <th>Entry Time</th>
-
-                    <th>Exit Time</th>
-
-                    <th>Status</th>
-
-                    <th>Monthly Visits</th>
-
-                </tr>
-
-                </thead>
-
-                <tbody id="movementTable">
-
-                <tr>
-
-                    <td colspan="6">
-
-                        Loading...
-
-                    </td>
-
-                </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
+        <div th:replace="~{dashboard/vehicle-table :: vehicleTable}"></div>
 
     </main>
 
@@ -152,6 +47,7 @@
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
+<script th:src="@{/js/header.js}"></script>
 <script th:src="@{/js/dashboard.js}"></script>
 
 </body>

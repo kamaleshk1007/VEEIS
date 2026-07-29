@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<section th:fragment="latestDetection" class="latest-container">
+
+    <!-- Left Side -->
+    <div class="latest-info">
+
+        <div class="section-header">
+
+            <h2>Latest Vehicle Detection</h2>
+
+            <span class="live-badge">
+                <i class="fa-solid fa-circle"></i>
+                LIVE
+            </span>
+
+        </div>
+
+        <div class="vehicle-number">
+
+            <span id="latestVehicle">--</span>
+
+        </div>
+
+        <div class="latest-details">
+
+            <div class="detail-row">
+
+                <span class="label">Movement</span>
+
+                <span id="latestStatus" class="status-badge">
+                    --
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span class="label">Camera</span>
+
+                <span id="latestCamera">
+                    --
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span class="label">Detected At</span>
+
+                <span id="latestTime">
+                    --
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="camera-preview">
+
+        <div class="preview-box">
+
+            <i class="fa-solid fa-camera"></i>
+
+            <h3>No Camera Preview</h3>
+
+            <p>
+                The validated OCR frame will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

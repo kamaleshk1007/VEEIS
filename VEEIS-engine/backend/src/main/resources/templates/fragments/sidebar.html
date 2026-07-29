@@ -5,45 +5,74 @@
 
 <aside th:fragment="sidebar" class="sidebar">
 
-    <ul>
+    <div class="sidebar-logo">
 
-        <li>
-            <a th:href="@{/}">
-                Dashboard
-            </a>
-        </li>
+        <div class="logo-box">
+            <i class="fa-solid fa-car-side"></i>
+        </div>
 
-        <li>
-            <a href="#">
-                Vehicle Monitoring
-            </a>
-        </li>
+        <div class="logo-text">
+            <h2>VEEIS</h2>
+            <span>Campus Security</span>
+        </div>
 
-        <li>
-            <a href="#">
-                Camera Management
-            </a>
-        </li>
+    </div>
 
-        <li>
-            <a href="#">
-                Movement History
-            </a>
-        </li>
+    <nav class="sidebar-menu">
 
-        <li>
-            <a th:href="@{/reports}">
-                Reports
-            </a>
-        </li>
+        <a th:href="@{/}" class="menu-item active">
 
-        <li>
-            <a href="#">
-                Settings
-            </a>
-        </li>
+            <i class="fa-solid fa-house"></i>
 
-    </ul>
+            <span>Dashboard</span>
+
+        </a>
+
+        <a th:href="@{/vehicle/movements}" class="menu-item">
+
+            <i class="fa-solid fa-car"></i>
+
+            <span>Vehicle Monitoring</span>
+
+        </a>
+
+        <a th:href="@{/camera/list}" class="menu-item">
+
+            <i class="fa-solid fa-video"></i>
+
+            <span>Camera Management</span>
+
+        </a>
+
+        <a th:href="@{/reports}" class="menu-item">
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            <span>Reports</span>
+
+        </a>
+
+        <a th:href="@{/settings}" class="menu-item">
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <a href="#" class="logout">
+
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
 
 </aside>
 

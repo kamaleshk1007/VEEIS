@@ -5,28 +5,45 @@
 
 <header th:fragment="header" class="header">
 
-    <div class="logo-section">
-        <h2>VEEIS</h2>
-        <span>Vehicle Entry Exit Intelligent System</span>
+    <div class="header-left">
+
+        <div class="page-title">
+            <h1>Dashboard</h1>
+            <p>Vehicle Entry Exit Intelligent System</p>
+        </div>
+
     </div>
 
     <div class="header-right">
 
+        <div class="date-time">
+
+            <span id="currentDate">20 Jul 2026</span>
+
+            <span class="separator">|</span>
+
+            <span id="currentTime">10:45 AM</span>
+
+        </div>
+
         <button class="notification-btn">
-            Notifications
+
+            <i class="fa-solid fa-bell"></i>
+
         </button>
 
-        <span class="user-name">
-            Administrator
-        </span>
+        <div class="admin-profile">
 
-        <button class="logout-btn">
-            Logout
-        </button>
+            <span>Administrator</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </div>
 
     </div>
 
 </header>
 
 </body>
+
 </html>
